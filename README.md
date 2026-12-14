@@ -39,4 +39,4 @@ Run the API validation and household parsing unit tests with `npm test`.
 
 ## Deploy to Vercel
 
-Import the project into Vercel or deploy with the Vercel CLI. Add all three environment variables in the Vercel project settings for each needed environment, then deploy or redeploy. Confirm the sheet headers match before testing a response.
+Import the project into Vercel or deploy with the Vercel CLI. The `vercel.json` configuration keeps the frontend assets static and the API under `/api` as a Vercel Function. Add all three environment variables in the Vercel project settings for each needed environment, then deploy or redeploy. Confirm the sheet headers match before testing a response.
