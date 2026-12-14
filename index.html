@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#084a36">
+    <meta name="description" content="Share your household’s plans for the LML Arshiya December celebrations.">
+    <title>Christmas &amp; New Year | LML Arshiya</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="page-backdrop" viewBox="0 0 400 820" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="backdrop-green" x1="0" x2="1" y1="0" y2="1">
+          <stop stop-color="#0b5941"/>
+          <stop offset=".52" stop-color="#084a36"/>
+          <stop offset="1" stop-color="#06372d"/>
+        </linearGradient>
+        <radialGradient id="backdrop-glow" cx="50%" cy="42%" r="68%">
+          <stop stop-color="#31865b" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#31865b" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="backdrop-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence baseFrequency=".8" numOctaves="3" seed="23" stitchTiles="stitch" type="fractalNoise"/>
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer><feFuncA tableValues="0 .2" type="table"/></feComponentTransfer>
+        </filter>
+      </defs>
+      <path fill="url(#backdrop-green)" d="M0 0h400v820H0z"/>
+      <path fill="url(#backdrop-glow)" d="M0 0h400v820H0z"/>
+      <path d="M0 0h400v820H0z" filter="url(#backdrop-grain)" opacity=".36"/>
+      <g fill="#e5c779">
+        <path d="m36 102 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".54"/>
+        <path d="m364 192 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".42"/>
+        <path d="m42 655 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".38"/>
+        <path d="m352 726 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".5"/>
+        <circle cx="373" cy="95" r="1.5" opacity=".55"/>
+        <circle cx="27" cy="704" r="1.5" opacity=".48"/>
+      </g>
+      <rect x="14" y="14" width="372" height="792" rx="4" fill="none" stroke="#e5c779" stroke-opacity=".2"/>
+    </svg>
+    <main class="page">
+      <section class="intro">
+        <p class="eyebrow" data-i18n="eyebrow">LML ARSHIYA</p>
+        <h1 data-i18n="heroTitle">Christmas Cheer Starts here</h1>
+        <p class="intro-copy" data-i18n="heroCopy">Let us know if your household will be available for the Christmas lunch and carols.</p>
+      </section>
+
+      <section class="form-card" aria-labelledby="form-heading">
+        <div class="card-heading">
+          <div>
+            <p class="step-label" data-i18n="cardEyebrow">YOUR HOUSEHOLD</p>
+            <h2 id="form-heading" data-i18n="cardTitle">Help us plan the Christmas fun</h2>
+          </div>
+          <span class="card-sparkle" aria-hidden="true">🎁</span>
+        </div>
+
+        <div class="progress-summary">
+          <span id="step-counter">STEP 1</span>
+          <span id="step-name" data-i18n="stepHousehold">Your household</span>
+        </div>
+
+        <form id="availability-form" novalidate>
+          <section class="wizard-step" data-step-panel="1" aria-labelledby="household-title">
+            <div class="section-title">
+              <span class="section-number">01</span>
+              <div>
+                <h3 id="household-title" data-i18n="householdPrompt">Select your household:</h3>
+              </div>
+            </div>
+
+            <div class="field-grid household-fields">
+              <div class="field">
+                <label for="block-select" data-i18n="blockLabel">Block</label>
+                <select id="block-select" name="block" required disabled>
+                  <option value="" data-i18n="selectBlock">Select your block</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="flat-select" data-i18n="flatLabel">Flat number</label>
+                <select id="flat-select" name="flatNo" required disabled>
+                  <option value="" data-i18n="selectFlat">Select your flat</option>
+                </select>
+              </div>
+            </div>
+
+          </section>
+
+          <section class="wizard-step question-screen" data-step-panel="2" aria-labelledby="lunch-question" hidden>
+            <fieldset class="question-group">
+              <legend id="lunch-question" data-i18n="lunchQuestion">Will your household be available for lunch on December 20?</legend>
+              <div class="choice-list choice-list-two">
+                <label class="choice" for="lunch-yes">
+                  <input id="lunch-yes" type="radio" name="dec20Availability" value="Yes">
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                  <span class="choice-copy"><strong data-i18n="yes">Yes</strong></span>
+                </label>
+                <label class="choice" for="lunch-no">
+                  <input id="lunch-no" type="radio" name="dec20Availability" value="No">
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                  <span class="choice-copy"><strong data-i18n="no">No</strong></span>
+                </label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="wizard-step question-screen" data-step-panel="3" aria-labelledby="lunch-details-title" hidden>
+            <button class="step-back button-secondary" type="button" data-go-to="2"><span aria-hidden="true">←</span><span data-i18n="back">Back</span></button>
+            <div class="section-title">
+              <span class="section-number">02</span>
+              <div>
+                <h3 id="lunch-details-title" data-i18n="stepLunchDetails">Lunch details</h3>
+                <p data-i18n="lunchDetailsHint">Tell us how many meals to set aside.</p>
+              </div>
+            </div>
+
+            <div id="lunch-counts" class="count-panel">
+              <p class="count-intro" data-i18n="countHint">How many people from your flat will attend?</p>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="number-of-adults" data-i18n="adultsLabel">No. of adults</label>
+                  <input id="number-of-adults" name="numberOfAdults" type="number" min="0" step="1" inputmode="numeric" value="0">
+                </div>
+                <div class="field">
+                  <label for="number-of-children" data-i18n="childrenLabel">No. of children</label>
+                  <input id="number-of-children" name="numberOfChildren" type="number" min="0" step="1" inputmode="numeric" value="0">
+                </div>
+              </div>
+              <fieldset class="question-group food-question">
+                <legend data-i18n="foodQuestion">Lunch preference</legend>
+                <div class="choice-list choice-list-three">
+                  <label class="choice" for="food-vegetarian">
+                    <input id="food-vegetarian" type="radio" name="foodPreference" value="Vegetarian">
+                    <span class="choice-indicator" aria-hidden="true"></span>
+                    <span class="choice-copy"><strong data-i18n="vegetarian">Veg</strong></span>
+                  </label>
+                  <label class="choice" for="food-non-vegetarian">
+                    <input id="food-non-vegetarian" type="radio" name="foodPreference" value="Non-vegetarian">
+                    <span class="choice-indicator" aria-hidden="true"></span>
+                    <span class="choice-copy"><strong data-i18n="nonVegetarian">Non-veg</strong></span>
+                  </label>
+                  <label class="choice" for="food-mixed">
+                    <input id="food-mixed" type="radio" name="foodPreference" value="Mixed">
+                    <span class="choice-indicator" aria-hidden="true"></span>
+                    <span class="choice-copy"><strong data-i18n="mixed">Mixed</strong></span>
+                  </label>
+                </div>
+              </fieldset>
+              <div id="mixed-meal-counts" class="mixed-meal-counts" hidden>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="vegetarian-meals" data-i18n="vegetarianMealsLabel">Veg</label>
+                    <input id="vegetarian-meals" name="vegetarianMeals" type="number" min="0" step="1" inputmode="numeric">
+                  </div>
+                  <div class="field">
+                    <label for="non-vegetarian-meals" data-i18n="nonVegetarianMealsLabel">Non-veg</label>
+                    <input id="non-vegetarian-meals" name="nonVegetarianMeals" type="number" min="0" step="1" inputmode="numeric">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="button-row">
+              <button id="lunch-next" class="button-primary" type="button"><span data-i18n="continue">Next</span><span class="button-arrow" aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="wizard-step question-screen" data-step-panel="4" aria-labelledby="carols-question" hidden>
+            <button id="carols-back" class="step-back button-secondary" type="button"><span aria-hidden="true">←</span><span data-i18n="back">Back</span></button>
+            <fieldset class="question-group">
+              <legend id="carols-question" data-i18n="carolsQuestion">Would you like our carol service to visit your flat?</legend>
+              <div class="choice-list choice-list-two">
+                <label class="choice" for="carols-yes">
+                  <input id="carols-yes" type="radio" name="carolsInterest" value="Yes">
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                  <span class="choice-copy"><strong data-i18n="yes">Yes</strong></span>
+                </label>
+                <label class="choice" for="carols-no">
+                  <input id="carols-no" type="radio" name="carolsInterest" value="No">
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                  <span class="choice-copy"><strong data-i18n="no">No</strong></span>
+                </label>
+              </div>
+            </fieldset>
+            <p class="carols-visit-note" data-i18n="carolsVisitNote">Evening carol visits are planned for Dec 18–20, from 6:00 to 9:00 PM.</p>
+          </section>
+
+          <section class="wizard-step question-screen" data-step-panel="5" aria-labelledby="carols-date-title" hidden>
+            <button class="step-back button-secondary" type="button" data-go-to="4"><span aria-hidden="true">←</span><span data-i18n="back">Back</span></button>
+            <div class="section-title">
+              <span class="section-number">03</span>
+              <div>
+                <h3 id="carols-date-title" data-i18n="stepCarolDate">Carol visit date</h3>
+              </div>
+            </div>
+            <div id="carols-date-field" class="field date-panel" hidden>
+              <label for="carols-date" data-i18n="dateLabel">Choose your preferred date</label>
+              <select id="carols-date" name="carolsPreferredDate">
+                <option value="" data-i18n="selectDate">Select a date</option>
+                <option value="18 December" data-i18n="date18">December 18</option>
+                <option value="19 December" data-i18n="date19">December 19</option>
+                <option value="20 December" data-i18n="date20">December 20</option>
+              </select>
+            </div>
+            <p class="carols-visit-note" data-i18n="carolsVisitNote">Evening carol visits are planned for Dec 18–20, from 6:00 to 9:00 PM.</p>
+
+            <div class="button-row">
+              <button id="submit-response" class="button-primary" type="submit" data-submit-response><span data-i18n="submit">Save my response</span><span class="button-arrow" aria-hidden="true">✓</span></button>
+            </div>
+          </section>
+        </form>
+
+        <p id="form-message" class="form-message" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section id="thank-you-screen" class="thank-you-screen" aria-labelledby="thank-you-title" role="status" aria-live="polite" hidden>
+        <div class="confetti-burst" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="thank-you-eyebrow" data-i18n="thankYouEyebrow">RESPONSE RECEIVED</p>
+        <h2 id="thank-you-title" tabindex="-1" data-i18n="thankYouTitle">Thank you for your response!</h2>
+        <p class="thank-you-copy" data-i18n="thankYouMessage">Wishing you and your family a very Merry Christmas!</p>
+      </section>
+
+      <footer data-i18n="footer">LML Arshiya · Neighbours, together in celebration.</footer>
+    </main>
+
+    <label class="language-control" for="language-select">
+      <span data-i18n="languageLabel">Language</span>
+      <select id="language-select" name="language">
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+        <option value="te">తెలుగు</option>
+      </select>
+    </label>
+
+    <dialog id="duplicate-dialog" class="duplicate-dialog" aria-labelledby="duplicate-title">
+      <div class="dialog-mark" aria-hidden="true">✓</div>
+      <p class="step-label" data-i18n="alreadySubmitted">ALREADY SUBMITTED</p>
+      <h2 id="duplicate-title" data-i18n="duplicateTitle">We already have your response</h2>
+      <p id="duplicate-copy" class="dialog-copy"></p>
+      <div class="dialog-actions">
+        <button id="edit-existing" class="button-primary" type="button" data-i18n="editResponse">Review and edit</button>
+        <button id="choose-another" class="button-secondary" type="button" data-i18n="chooseAnother">Choose another flat</button>
+      </div>
+    </dialog>
+  </body>
+</html>
