@@ -523,9 +523,12 @@ button:focus-visible {
 }
 
 footer {
+  max-width: 720px;
+  margin: 0 auto;
   padding-top: 23px;
   color: #858b83;
-  font-size: 11px;
+  font-size: 15px;
+  line-height: 1.5;
   text-align: center;
 }
 
@@ -1023,7 +1026,7 @@ button {
 footer {
   padding-top: 11px;
   color: rgb(255 250 240 / 76%);
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .duplicate-dialog {
