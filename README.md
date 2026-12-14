@@ -35,6 +35,8 @@ Open `http://localhost:3000`. The local server reads `.env.local` and serves the
 
 The spreadsheet tab must have the exact eight-column header row above before household dropdowns can load. Add `Lunch Food Preference` in column F, followed by the two carol columns in G and H. For Vercel deployment, add the same environment variables to the Vercel project settings.
 
+Run the API validation and household parsing unit tests with `npm test`.
+
 ## Deploy to Vercel
 
 Import the project into Vercel or deploy with the Vercel CLI. Add all three environment variables in the Vercel project settings for each needed environment, then deploy or redeploy. Confirm the sheet headers match before testing a response.

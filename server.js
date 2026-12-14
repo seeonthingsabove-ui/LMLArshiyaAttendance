@@ -2,6 +2,7 @@ import http from "node:http";
 import { readFile, readFileSync } from "node:fs";
 import { extname, resolve } from "node:path";
 import { promisify } from "node:util";
+import { constants as zlibConstants, gzipSync } from "node:zlib";
 import availabilityHandler from "./api/availability.js";
 
 const readFileAsync = promisify(readFile);
@@ -72,6 +73,19 @@ function sendJson(response, statusCode, body) {
     "Content-Type": "application/json; charset=utf-8",
   });
   response.end(JSON.stringify(body));
+}
+
+function acceptsGzip(header = "") {
+  const encodings = header.split(",").map((entry) => {
+    const [encoding, ...parameters] = entry.trim().toLowerCase().split(";");
+    const quality = parameters
+      .map((parameter) => parameter.trim())
+      .find((parameter) => parameter.startsWith("q="));
+    return { encoding, quality: quality === undefined ? 1 : Number(quality.slice(2)) };
+  });
+  const selectedEncoding = encodings.find(({ encoding }) => encoding === "gzip")
+    || encodings.find(({ encoding }) => encoding === "*");
+  return selectedEncoding !== undefined && selectedEncoding.quality > 0;
 }
 
 async function readJsonBody(request) {
@@ -152,11 +166,19 @@ async function handleRequest(request, response) {
 
   try {
     const contents = await readFileAsync(resolve(file));
-    response.writeHead(200, {
+    const headers = {
       "Cache-Control": "no-store",
       "Content-Type": contentTypes.get(extname(file)),
-    });
-    response.end(contents);
+      Vary: "Accept-Encoding",
+    };
+    let responseContents = contents;
+    if (contents.length >= 1024 && acceptsGzip(request.headers["accept-encoding"])) {
+      responseContents = gzipSync(contents, { level: zlibConstants.Z_BEST_SPEED });
+      headers["Content-Encoding"] = "gzip";
+    }
+    headers["Content-Length"] = responseContents.length;
+    response.writeHead(200, headers);
+    response.end(responseContents);
   } catch (error) {
     console.error("Local file request failed:", error.message);
     response.writeHead(500);

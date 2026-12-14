@@ -17,7 +17,7 @@ const allowedFoodPreferences = new Set(["Vegetarian", "Non-vegetarian", "Mixed"]
 const allowedCarolsDates = new Set(["18 December", "19 December", "20 December"]);
 const mixedFoodPreferencePattern = /^Mixed \(Vegetarian: (\d+), Non-vegetarian: (\d+)\)$/;
 
-function readSubmission(body) {
+export function readSubmission(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return { error: "invalid_body" };
   }
@@ -125,12 +125,12 @@ function quoteSheetTab(name) {
   return `'${name.replace(/'/g, "''")}'`;
 }
 
-function checkHeaders(rows) {
+export function checkHeaders(rows) {
   const headers = rows[0] || [];
   return expectedHeaders.every((header, index) => headers[index] === header);
 }
 
-function getHouseholds(rows) {
+export function getHouseholds(rows) {
   let currentBlock = "";
   const households = [];
   const seen = new Set();
@@ -180,7 +180,7 @@ function findHouseholdRows(rows, block, flatNo) {
   return matches;
 }
 
-function readExistingResponse(row) {
+export function readExistingResponse(row) {
   const values = row.values;
   const foodPreference = readStoredFoodPreference(values[5]);
   return {
