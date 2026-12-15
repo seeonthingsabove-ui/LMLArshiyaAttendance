@@ -272,8 +272,11 @@ const form = document.querySelector("#availability-form");
 const languageSelect = document.querySelector("#language-select");
 const blockSelect = document.querySelector("#block-select");
 const flatSelect = document.querySelector("#flat-select");
+const availabilityNext = document.querySelector("#availability-next");
 const lunchNext = document.querySelector("#lunch-next");
 const carolsBack = document.querySelector("#carols-back");
+const carolsNext = document.querySelector("#carols-next");
+const noCarolsSubmit = document.querySelector("#submit-no-carols");
 const thankYouScreen = document.querySelector("#thank-you-screen");
 const thankYouTitle = document.querySelector("#thank-you-title");
 const lunchCounts = document.querySelector("#lunch-counts");
@@ -298,6 +301,7 @@ let households = [];
 let householdLookupId = 0;
 let currentStep = 1;
 let pendingExistingResponse = null;
+let isEditingResponse = false;
 let messageState = null;
 let messageTimeout = null;
 
@@ -435,6 +439,11 @@ function populateFlatOptions(selectedFlat = "") {
 }
 
 function clearResponseFields() {
+  isEditingResponse = false;
+  document.body.classList.remove("is-editing-response");
+  availabilityNext.hidden = true;
+  carolsNext.hidden = true;
+  noCarolsSubmit.hidden = true;
   form.querySelectorAll('input[name="dec20Availability"], input[name="foodPreference"], input[name="carolsInterest"]')
     .forEach((input) => { input.checked = false; });
   adultsInput.value = "0";
@@ -454,7 +463,7 @@ function updateConditionalFields() {
   const foodPreferenceInputs = form.querySelectorAll('input[name="foodPreference"]');
   foodPreferenceInputs.forEach((input) => {
     input.required = lunchYes;
-    if (!lunchYes) {
+    if (!lunchYes && !isEditingResponse) {
       input.checked = false;
     }
   });
@@ -463,11 +472,11 @@ function updateConditionalFields() {
   mixedMealCounts.hidden = !mixedMealCountsRequired;
   vegetarianMealsInput.required = mixedMealCountsRequired;
   nonVegetarianMealsInput.required = mixedMealCountsRequired;
-  if (!mixedMealCountsRequired) {
+  if (!mixedMealCountsRequired && !isEditingResponse) {
     vegetarianMealsInput.value = "";
     nonVegetarianMealsInput.value = "";
   }
-  if (!lunchYes) {
+  if (!lunchYes && !isEditingResponse) {
     adultsInput.value = "0";
     childrenInput.value = "0";
   }
@@ -476,6 +485,8 @@ function updateConditionalFields() {
   const carolsYes = carolsInterest === "Yes";
   carolsDateField.hidden = !carolsYes;
   carolsDateSelect.required = carolsYes;
+  carolsNext.hidden = !isEditingResponse || !carolsYes;
+  noCarolsSubmit.hidden = carolsInterest !== "No";
   if (!carolsYes) {
     carolsDateSelect.value = "";
   }
@@ -580,6 +591,17 @@ function continueFromCarols() {
   const carolsInterest = form.querySelector('input[name="carolsInterest"]:checked')?.value;
   if (carolsInterest === "Yes") {
     setStep(5);
+  }
+}
+
+function continueFromCarolsEdit() {
+  const carolsInterest = form.querySelector('input[name="carolsInterest"]:checked')?.value;
+  if (!carolsInterest) {
+    showMessage("requiredCarols", {}, true);
+    return;
+  }
+  if (carolsInterest === "Yes") {
+    continueFromCarols();
   }
 }
 
@@ -771,13 +793,11 @@ form.addEventListener("change", (event) => {
   ) {
     updateConditionalFields();
     clearMessage();
-    if (event.target.name === "dec20Availability") {
+    if (event.target.name === "dec20Availability" && !isEditingResponse) {
       continueFromLunchAvailability();
-    } else if (event.target.name === "carolsInterest") {
+    } else if (event.target.name === "carolsInterest" && !isEditingResponse) {
       if (event.target.value === "Yes") {
         continueFromCarols();
-      } else if (event.target.value === "No") {
-        form.requestSubmit();
       }
     }
   }
@@ -797,10 +817,17 @@ document.querySelectorAll("[data-go-to]").forEach((button) => {
 existingResponseButton.addEventListener("click", () => {
   if (pendingExistingResponse) {
     applyExistingResponse(pendingExistingResponse);
+    isEditingResponse = true;
+    document.body.classList.add("is-editing-response");
+    availabilityNext.hidden = false;
+    updateConditionalFields();
   }
   duplicateDialog.close();
   setStep(2);
 });
+
+availabilityNext.addEventListener("click", continueFromLunchAvailability);
+carolsNext.addEventListener("click", continueFromCarolsEdit);
 
 chooseAnotherButton.addEventListener("click", () => {
   duplicateDialog.close();

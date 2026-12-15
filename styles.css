@@ -2289,3 +2289,16 @@ body.is-submitted .confetti-burst span {
     margin-top: 18px;
   }
 }
+
+body.is-editing-response .wizard-step[data-step-panel="2"] .button-row,
+body.is-editing-response .wizard-step[data-step-panel="4"] .button-row {
+  justify-content: center;
+  margin: 24px 0;
+}
+
+body.is-editing-response .wizard-step[data-step-panel="2"] .button-row .button-primary,
+body.is-editing-response .wizard-step[data-step-panel="4"] .button-row .button-primary {
+  width: auto;
+  min-width: 142px;
+  flex: 0 0 auto;
+}
